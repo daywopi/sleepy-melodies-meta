@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta 4,000 Horas - Sleepy Melodies</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            yt: {
+              bg: '#0f0f0f',
+              surface: '#181818',
+              elevated: '#212121',
+              border: '#2e2e2e',
+              blue: '#3ea6ff',
+              blueDark: '#1c62b9',
+              text: '#f1f1f1',
+              muted: '#aaaaaa',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #f1f1f1;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animación sutil de brillo sobre la barra de progreso */
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    .progress-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 2.8s infinite ease-in-out;
+    }
+
+    /* Scrollbar limpio para la lista de participantes */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #181818;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #383838;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555555;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f0f0f] text-[#f1f1f1] antialiased selection:bg-[#3ea6ff]/30 selection:text-white">
+
+  <!-- Fondo ambiental sutil -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[340px] bg-[#3ea6ff]/10 blur-[120px] rounded-full"></div>
+    <div class="absolute bottom-0 right-0 w-[420px] h-[320px] bg-amber-500/5 blur-[120px] rounded-full"></div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+    <!-- Barra Superior estilo YouTube Studio -->
+    <header class="flex items-center justify-between gap-4 bg-[#181818] border border-[#2e2e2e] rounded-2xl px-4 sm:px-6 py-4 shadow-lg">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <!-- Avatar / Logo del Canal (SVG predeterminado SM o imagen personalizada) -->
+        <div class="relative shrink-0 group">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#3ea6ff] via-indigo-500 to-purple-500 p-[2px] shadow-md">
+            <div id="channelLogoContainer" class="w-full h-full rounded-full bg-[#181818] flex items-center justify-center overflow-hidden">
+              <svg id="defaultLogoSvg" class="w-7 h-7 text-[#3ea6ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+              <img id="customLogoImg" src="" alt="Logo del canal" class="hidden w-full h-full object-cover" />
+            </div>
+          </div>
+          <button
+            id="quickLogoBtn"
+            type="button"
+            title="Cambiar o quitar logo del canal"
+            class="opacity-0 group-hover:opacity-100 focus:opacity-100 absolute inset-0 rounded-full bg-black/70 flex items-center justify-center text-[10px] font-bold text-white transition-opacity cursor-pointer"
+          >
+            Logo
+          </button>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 border-2 border-[#181818] rounded-full" title="En vivo"></span>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-[#3ea6ff]/15 text-[#3ea6ff] border border-[#3ea6ff]/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#3ea6ff] animate-pulse"></span>
+              Monetización · Camino a la Meta
+            </span>
+          </div>
+          <h1 id="mainPageTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight text-white truncate mt-1">
+            Meta 4,000 Horas - Sleepy Melodies
+          </h1>
+        </div>
+      </div>
+
+      <!-- Botón discreto de edición para la creadora -->
+      <button
+        id="openAdminBtn"
+        type="button"
+        title="Actualizar horas, logo, banner y textos (Creadora)"
+        class="shrink-0 inline-flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#212121] hover:bg-[#2a2a2a] active:scale-95 border border-[#333333] text-xs font-medium text-[#aaaaaa] hover:text-white transition-all cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-[#3ea6ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="hidden sm:inline">Actualizar horas</span>
+      </button>
+    </header>
+
+    <!-- BANNER SUPERIOR PERSONALIZABLE ESTILO CANAL DE YOUTUBE -->
+    <section class="relative overflow-hidden rounded-2xl border border-[#2e2e2e] bg-[#181818] shadow-xl">
+      <!-- Fondo artístico degradado predeterminado -->
+      <div
+        id="defaultBannerBg"
+        class="h-36 sm:h-48 w-full bg-gradient-to-r from-[#131c2e] via-[#1c223b] to-[#271b36] relative flex items-center px-5 sm:px-8"
+      >
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#3ea6ff]/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute left-1/3 -bottom-16 w-64 h-64 rounded-full bg-purple-500/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-xl space-y-1.5">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-[#3ea6ff] border border-white/10">
+            Sleepy Melodies · Canal Oficial
+          </span>
+          <p class="text-base sm:text-xl font-extrabold text-white tracking-tight">
+            Camino a las 4,000 Horas de Reproducción
+          </p>
+          <p class="text-xs sm:text-sm text-[#c8d0e0]">
+            Cada minuto escuchando ayuda a desbloquear la meta y el sorteo de 5 membresías.
+          </p>
+        </div>
+      </div>
+
+      <!-- Imagen personalizada de banner (si el usuario sube archivo o pega URL) -->
+      <img
+        id="customBannerImg"
+        src=""
+        alt="Banner superior del canal"
+        class="hidden w-full h-36 sm:h-48 object-cover object-center"
+      />
+
+      <!-- Controles rápidos para cambiar o quitar banner y logo -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-[#151515] border-t border-[#282828] text-xs">
+        <span class="text-[#999999] font-medium">Personalización visual del canal</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="quickChangeBannerBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-[#222222] hover:bg-[#2c2c2c] text-[#e5e5e5] font-medium border border-[#343434] transition-colors cursor-pointer"
+          >
+            Cambiar banner
+          </button>
+          <button
+            id="quickClearBannerBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-[#222222] hover:bg-red-500/15 text-[#aaaaaa] hover:text-red-300 font-medium border border-[#343434] transition-colors cursor-pointer"
+          >
+            Quitar banner
+          </button>
+          <button
+            id="quickClearLogoBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-[#222222] hover:bg-red-500/15 text-[#aaaaaa] hover:text-red-300 font-medium border border-[#343434] transition-colors cursor-pointer"
+          >
+            Quitar logo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARJETA PRINCIPAL DE PROGRESO (ESTILO YOUTUBE STUDIO) -->
+    <section class="bg-[#181818] border border-[#2e2e2e] rounded-2xl p-5 sm:p-7 shadow-xl space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#aaaaaa] flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#3ea6ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Horas de reproducción públicas válidas
+          </p>
+          <div class="mt-2 flex items-baseline gap-2.5 flex-wrap">
+            <span id="currentHoursDisplay" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">3,106</span>
+            <span class="text-base sm:text-lg font-medium text-[#aaaaaa]">/ 4,000 horas</span>
+          </div>
+        </div>
+
+        <!-- Badge de porcentaje destacado -->
+        <div class="flex items-center gap-3 bg-[#212121] border border-[#333333] rounded-2xl px-4 py-3 self-start sm:self-auto">
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider text-[#aaaaaa] font-medium">Progreso total</div>
+            <div id="percentageDisplay" class="text-2xl sm:text-3xl font-extrabold text-[#3ea6ff]">77.65%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BARRA HORIZONTAL CON ESCALA FIJA 0 A 4,000 -->
+      <div class="space-y-2.5">
+        <div class="relative w-full h-8 sm:h-9 bg-[#262626] rounded-full p-1 border border-[#383838] overflow-hidden shadow-inner">
+          <!-- Relleno de progreso -->
+          <div
+            id="progressBarFill"
+            style="width: 77.65%;"
+            class="relative h-full rounded-full bg-gradient-to-r from-[#1c62b9] via-[#2b85e4] to-[#3ea6ff] transition-all duration-700 ease-out progress-shimmer flex items-center justify-end pr-3 shadow-[0_0_20px_rgba(62,166,255,0.45)]"
+          >
+            <span id="barInnerLabel" class="text-xs font-bold text-[#0b192c] drop-shadow-sm hidden sm:inline">
+              3,106 h
+            </span>
+          </div>
+        </div>
+
+        <!-- Escala fija limpia (0 a 4,000) -->
+        <div class="flex items-center justify-between text-xs font-medium text-[#aaaaaa] px-1">
+          <span>0 h</span>
+          <span class="hidden sm:inline text-[#666666]">1,000 h</span>
+          <span class="text-[#777777]">2,000 h</span>
+          <span class="hidden sm:inline text-[#666666]">3,000 h</span>
+          <span class="font-bold text-[#3ea6ff]">Meta: 4,000 h</span>
+        </div>
+      </div>
+
+      <!-- Métricas secundarias limpias -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div class="bg-[#212121]/80 border border-[#2d2d2d] rounded-xl p-3.5 flex items-center justify-between sm:block">
+          <span class="text-xs text-[#aaaaaa] font-medium">Horas acumuladas</span>
+          <p id="statAccumulated" class="text-lg sm:text-xl font-bold text-white sm:mt-1">3,106 hrs</p>
+        </div>
+        <div class="bg-[#212121]/80 border border-[#2d2d2d] rounded-xl p-3.5 flex items-center justify-between sm:block">
+          <span class="text-xs text-[#aaaaaa] font-medium">Horas restantes</span>
+          <p id="statRemaining" class="text-lg sm:text-xl font-bold text-amber-400 sm:mt-1">894 hrs</p>
+        </div>
+        <div class="bg-[#212121]/80 border border-[#2d2d2d] rounded-xl p-3.5 flex items-center justify-between sm:block">
+          <span class="text-xs text-[#aaaaaa] font-medium">Objetivo final</span>
+          <p class="text-lg sm:text-xl font-bold text-[#3ea6ff] sm:mt-1">4,000 hrs</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER DESTACADO DEL SORTEO DE 5 MEMBRESÍAS -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1f1b12] via-[#241e14] to-[#1a1f29] border border-amber-400/35 p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="shrink-0 w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shadow-inner">
+          <!-- Ícono de regalo / estrella -->
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+          </svg>
+        </div>
+
+        <div class="space-y-1 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">
+              Sorteo Especial
+            </span>
+            <span class="text-xs font-semibold text-amber-200/80">5 Ganadores</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">
+            ¡Participa por las 5 membresías que serán sorteadas al llegar a la meta!
+          </h2>
+          <p id="giveawayDescriptionText" class="text-xs sm:text-sm text-[#cccccc] leading-relaxed">
+            Anota tu nombre o usuario de YouTube aquí abajo. Todas las personas registradas entrarán automáticamente en el sorteo de <strong class="text-amber-300 font-semibold">5 membresías del canal</strong> en cuanto completemos las 4,000 horas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN INTERACTIVA: FORMULARIO + LISTA DE PERSONAS ANOTADAS -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Columna Izquierda: Formulario de Registro -->
+      <section class="lg:col-span-5 bg-[#181818] border border-[#2e2e2e] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between space-y-5">
+        <div class="space-y-2">
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">
+            ¡Anótate en la meta de las 4,000 horas!
+          </h3>
+  <!-- MODAL DISCRETO PARA ACTUALIZAR HORAS, LOGO, BANNER Y TEXTOS (CREADORA) -->
+  <div
+    id="adminModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto"
+  >
+    <div class="w-full max-w-lg bg-[#1c1c1c] border border-[#333333] rounded-2xl p-6 shadow-2xl space-y-5 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h4 class="text-base font-extrabold text-white">Panel de personalización y horas</h4>
+          <p class="text-xs text-[#aaaaaa] mt-0.5">Meta fija establecida en 4,000 horas · PIN: 4000</p>
+        </div>
+        <button
+          id="closeAdminBtn"
+          type="button"
+          class="p-2 rounded-xl bg-[#262626] hover:bg-[#333333] text-[#aaaaaa] hover:text-white transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="adminHoursForm" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="adminHoursInput" class="block text-xs font-semibold text-[#dddddd]">
+            Horas actuales en YouTube Studio
+          </label>
+          <input
+            id="adminHoursInput"
+            type="number"
+            min="0"
+            max="100000"
+            step="1"
+            required
+            class="w-full px-4 py-2.5 rounded-xl bg-[#121212] border border-[#383838] focus:border-[#3ea6ff] text-base font-bold text-white outline-none"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="adminTitleInput" class="block text-xs font-semibold text-[#dddddd]">
+            Título principal de la página
+          </label>
+          <input
+            id="adminTitleInput"
+            type="text"
+            maxlength="90"
+            required
+            class="w-full px-4 py-2.5 rounded-xl bg-[#121212] border border-[#383838] focus:border-[#3ea6ff] text-sm text-white outline-none"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="adminGiveawayInput" class="block text-xs font-semibold text-[#dddddd]">
+            Texto del sorteo de las 5 membresías
+          </label>
+          <textarea
+            id="adminGiveawayInput"
+            rows="2"
+            maxlength="240"
+            required
+            class="w-full px-4 py-2.5 rounded-xl bg-[#121212] border border-[#383838] focus:border-[#3ea6ff] text-xs text-white outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Logo del canal: archivo o URL -->
+        <div class="bg-[#151515] border border-[#2c2c2c] rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-[#e5e5e5]">Logo del canal</label>
+            <button
+              id="resetLogoModalBtn"
+              type="button"
+              class="text-[11px] text-[#3ea6ff] hover:underline cursor-pointer"
+            >
+              Usar logo SM
+            </button>
+          </div>
+          <input
+            id="logoFileInput"
+            type="file"
+            accept="image/*"
+            class="block w-full text-xs text-[#bbbbbb] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#262626] file:text-[#3ea6ff] hover:file:bg-[#303030] cursor-pointer"
+          />
+          <input
+            id="logoUrlInput"
+            type="url"
+            placeholder="O pega aquí la URL de una imagen para el logo..."
+            class="w-full px-3 py-2 rounded-lg bg-[#101010] border border-[#323232] focus:border-[#3ea6ff] text-xs text-white placeholder-[#666666] outline-none"
+          />
+        </div>
+
+        <!-- Banner superior: archivo o URL -->
+        <div class="bg-[#151515] border border-[#2c2c2c] rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-[#e5e5e5]">Banner superior del canal</label>
+            <button
+              id="resetBannerModalBtn"
+              type="button"
+              class="text-[11px] text-[#3ea6ff] hover:underline cursor-pointer"
+            >
+              Usar banner degradado
+            </button>
+          </div>
+          <input
+            id="bannerFileInput"
+            type="file"
+            accept="image/*"
+            class="block w-full text-xs text-[#bbbbbb] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#262626] file:text-[#3ea6ff] hover:file:bg-[#303030] cursor-pointer"
+          />
+          <input
+            id="bannerUrlInput"
+            type="url"
+            placeholder="O pega aquí la URL de una imagen para el banner..."
+            class="w-full px-3 py-2 rounded-lg bg-[#101010] border border-[#323232] focus:border-[#3ea6ff] text-xs text-white placeholder-[#666666] outline-none"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="adminPinInput" class="block text-xs font-semibold text-[#dddddd]">
+            PIN de seguridad <span class="text-[#777777] font-normal">(por defecto: 4000)</span>
+          </label>
+          <input
+            id="adminPinInput"
+            type="password"
+            inputmode="numeric"
+            placeholder="Ingresa el PIN (4000)"
+            required
+            class="w-full px-4 py-2.5 rounded-xl bg-[#121212] border border-[#383838] focus:border-[#3ea6ff] text-sm text-white outline-none"
+          />
+        </div>
+
+        <div id="adminFeedback" class="hidden text-xs font-medium rounded-xl p-2.5 border"></div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button
+            id="cancelAdminBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-[#262626] hover:bg-[#303030] text-xs font-semibold text-[#cccccc] transition-colors cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-[#3ea6ff] hover:bg-[#65b8ff] text-xs font-bold text-[#0f0f0f] transition-colors cursor-pointer"
+          >
+            Guardar cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LÓGICA DE INTERACTIVIDAD Y SINCRONIZACIÓN EN TIEMPO REAL -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot,
+      collection,
+      addDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Configuración base de la meta
+    const TARGET_HOURS = 4000;
+    const DEFAULT_CURRENT_HOURS = 3106;
+    const DEFAULT_TITLE = 'Meta 4,000 Horas - Sleepy Melodies';
+    const DEFAULT_GIVEAWAY_TEXT = 'Anota tu nombre o usuario de YouTube aquí abajo. Todas las personas registradas entrarán automáticamente en el sorteo de 5 membresías del canal en cuanto completemos las 4,000 horas.';
+    const CREATOR_PIN = "4000";
+    const STORAGE_KEY = 'sleepy_melodies_goal_state_v1';
+
+    // Estado en memoria
+    let currentHours = DEFAULT_CURRENT_HOURS;
+    let pageTitle = DEFAULT_TITLE;
+    let giveawayText = DEFAULT_GIVEAWAY_TEXT;
+    let logoSrc = '';
+    let bannerSrc = '';
+    let participants = [];
+    let isAdminUnlocked = false;
+    let useCloudSync = false;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'sleepy-melodies-goal';
+
+    // Referencias al DOM
+    const mainPageTitle = document.getElementById('mainPageTitle');
+    const giveawayDescriptionText = document.getElementById('giveawayDescriptionText');
+    const defaultLogoSvg = document.getElementById('defaultLogoSvg');
+    const customLogoImg = document.getElementById('customLogoImg');
+    const defaultBannerBg = document.getElementById('defaultBannerBg');
+    const customBannerImg = document.getElementById('customBannerImg');
+
+    const quickLogoBtn = document.getElementById('quickLogoBtn');
+    const quickChangeBannerBtn = document.getElementById('quickChangeBannerBtn');
+    const quickClearBannerBtn = document.getElementById('quickClearBannerBtn');
+    const quickClearLogoBtn = document.getElementById('quickClearLogoBtn');
+
+    const currentHoursDisplay = document.getElementById('currentHoursDisplay');
+    const percentageDisplay = document.getElementById('percentageDisplay');
+    const progressBarFill = document.getElementById('progressBarFill');
+    const barInnerLabel = document.getElementById('barInnerLabel');
+    const statAccumulated = document.getElementById('statAccumulated');
+    const statRemaining = document.getElementById('statRemaining');
+
+    const signupForm = document.getElementById('signupForm');
+    const youtubeUserInput = document.getElementById('youtubeUserInput');
+    const submitUserBtn = document.getElementById('submitUserBtn');
+    const formFeedback = document.getElementById('formFeedback');
+    const participantsList = document.getElementById('participantsList');
+    const participantsCountBadge = document.getElementById('participantsCountBadge');
+    const emptyState = document.getElementById('emptyState');
+
+    const adminModal = document.getElementById('adminModal');
+    const openAdminBtn = document.getElementById('openAdminBtn');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    const cancelAdminBtn = document.getElementById('cancelAdminBtn');
+    const adminHoursForm = document.getElementById('adminHoursForm');
+    const adminHoursInput = document.getElementById('adminHoursInput');
+    const adminTitleInput = document.getElementById('adminTitleInput');
+    const adminGiveawayInput = document.getElementById('adminGiveawayInput');
+    const logoFileInput = document.getElementById('logoFileInput');
+    const logoUrlInput = document.getElementById('logoUrlInput');
+    const bannerFileInput = document.getElementById('bannerFileInput');
+    const bannerUrlInput = document.getElementById('bannerUrlInput');
+    const resetLogoModalBtn = document.getElementById('resetLogoModalBtn');
+    const resetBannerModalBtn = document.getElementById('resetBannerModalBtn');
+    const adminPinInput = document.getElementById('adminPinInput');
+    const adminFeedback = document.getElementById('adminFeedback');
+
+    // Guardar estado completo en localStorage
+    function saveToLocalStorage() {
+      try {
+        const payload = {
+          currentHours,
+          pageTitle,
+          giveawayText,
+          logoSrc,
+          bannerSrc,
+          participants
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
+    }
+
+    // Cargar estado guardado desde localStorage
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.currentHours === 'number') currentHours = data.currentHours;
+        if (typeof data.pageTitle === 'string' && data.pageTitle.trim()) pageTitle = data.pageTitle.trim();
+        if (typeof data.giveawayText === 'string' && data.giveawayText.trim()) giveawayText = data.giveawayText.trim();
+        if (typeof data.logoSrc === 'string') logoSrc = data.logoSrc;
+        if (typeof data.bannerSrc === 'string') bannerSrc = data.bannerSrc;
+        if (Array.isArray(data.participants)) participants = data.participants;
+      } catch (err) {
+        console.warn('No se pudo leer localStorage:', err);
+      }
+    }
+
+    // Renderizar logo, banner y textos personalizados
+    function renderBranding() {
+      mainPageTitle.textContent = pageTitle;
+      document.title = pageTitle;
+      giveawayDescriptionText.textContent = giveawayText;
+
+      if (logoSrc) {
+        customLogoImg.src = logoSrc;
+        customLogoImg.classList.remove('hidden');
+        defaultLogoSvg.classList.add('hidden');
+      } else {
+        customLogoImg.src = '';
+        customLogoImg.classList.add('hidden');
+        defaultLogoSvg.classList.remove('hidden');
+      }
+
+      if (bannerSrc) {
+        customBannerImg.src = bannerSrc;
+        customBannerImg.classList.remove('hidden');
+        defaultBannerBg.classList.add('hidden');
+      } else {
+        customBannerImg.src = '';
+        customBannerImg.classList.add('hidden');
+        defaultBannerBg.classList.remove('hidden');
+      }
+    }
+
+    // Leer archivo de imagen con FileReader y actualizar previsualización al instante
+    function readImageFile(file, onLoaded) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (typeof event.target?.result === 'string') {
+          onLoaded(event.target.result);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Formateador de números con comas (ej. 3,106)
+    function formatNumber(num) {
+      return Number(num).toLocaleString('en-US');
+    }
+
+    // Actualiza toda la interfaz de la barra de progreso
+    function renderProgress(hours) {
+      const safeHours = Math.max(0, Number(hours) || 0);
+      currentHours = safeHours;
+
+      const rawPercentage = (safeHours / TARGET_HOURS) * 100;
+      const clampedBarWidth = Math.min(100, Math.max(0, rawPercentage));
+      const formattedPercentage = rawPercentage.toFixed(2) + '%';
+      const remaining = Math.max(0, TARGET_HOURS - safeHours);
+
+      currentHoursDisplay.textContent = formatNumber(safeHours);
+      percentageDisplay.textContent = formattedPercentage;
+      progressBarFill.style.width = `${clampedBarWidth}%`;
+      barInnerLabel.textContent = `${formatNumber(safeHours)} h`;
+      statAccumulated.textContent = `${formatNumber(safeHours)} hrs`;
+      statRemaining.textContent = remaining === 0 ? '¡Meta alcanzada!' : `${formatNumber(remaining)} hrs`;
+    }
+
+    // Renderiza la lista de personas anotadas
+    function renderParticipants(list) {
+      participantsCountBadge.textContent = list.length;
+
+      // Limpiar nodos previos manteniendo emptyState
+      Array.from(participantsList.children).forEach((child) => {
+        if (child.id !== 'emptyState') {
+          child.remove();
+        }
+      });
+
+      if (!list.length) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      list.forEach((person, index) => {
+        const cleanName = person.username || 'Usuario';
+        const initial = cleanName.replace(/^@+/, '').charAt(0).toUpperCase() || 'Y';
+        const badgeNumber = list.length - index;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 bg-[#212121] hover:bg-[#262626] border border-[#2f2f2f] rounded-xl px-3.5 py-2.5 transition-colors';
+
+        const leftWrap = document.createElement('div');
+        leftWrap.className = 'flex items-center gap-3 min-w-0';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-[#3ea6ff]/30 to-indigo-500/30 border border-[#3ea6ff]/40 flex items-center justify-center text-xs font-bold text-[#3ea6ff]';
+        avatar.textContent = initial;
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+
+        const nameEl = document.createElement('p');
+        nameEl.className = 'text-sm font-semibold text-white truncate';
+        nameEl.textContent = cleanName;
+
+        const subEl = document.createElement('p');
+        subEl.className = 'text-[11px] text-[#999999] flex items-center gap-1.5';
+        subEl.innerHTML = `<span class="text-amber-300">★</span> Participante #${badgeNumber}`;
+
+        info.appendChild(nameEl);
+        info.appendChild(subEl);
+        leftWrap.appendChild(avatar);
+        leftWrap.appendChild(info);
+
+        const rightWrap = document.createElement('div');
+        rightWrap.className = 'flex items-center gap-2 shrink-0';
+
+        const pill = document.createElement('span');
+        pill.className = 'px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+        pill.textContent = 'Anotado';
+        rightWrap.appendChild(pill);
+
+        // Si la creadora desbloqueó el panel admin, permitir borrar registros si lo desea
+        if (isAdminUnlocked && person.id) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = 'Eliminar registro';
+          delBtn.className = 'p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors cursor-pointer';
+          delBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>`;
+          delBtn.addEventListener('click', () => handleDeleteParticipant(person.id));
+          rightWrap.appendChild(delBtn);
+        }
+
+        row.appendChild(leftWrap);
+        row.appendChild(rightWrap);
+        participantsList.appendChild(row);
+      });
+    }
+
+    // Muestra mensajes de notificación en el formulario
+    function showFeedback(element, message, isError = false) {
+      element.textContent = message;
+      element.classList.remove('hidden', 'bg-emerald-500/10', 'text-emerald-300', 'border-emerald-500/30', 'bg-red-500/10', 'text-red-300', 'border-red-500/30');
+      if (isError) {
+        element.classList.add('bg-red-500/10', 'text-red-300', 'border-red-500/30');
+      } else {
+        element.classList.add('bg-emerald-500/10', 'text-emerald-300', 'border-emerald-500/30');
+      }
+      setTimeout(() => {
+        element.classList.add('hidden');
+      }, 4500);
+    }
+
+    // Eliminar un participante (modo creadora)
+    async function handleDeleteParticipant(id) {
+      if (useCloudSync && db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', id));
+        } catch (err) {
+          console.error('Error al eliminar participante:', err);
+        }
+      } else {
+        participants = participants.filter((p) => p.id !== id);
+        saveToLocalStorage();
+        renderParticipants(participants);
+      }
+    }
+
+    // Inicializar estado local y Firebase si está disponible en el entorno
+    async function initStorage() {
+      loadFromLocalStorage();
+      renderBranding();
+      renderProgress(currentHours);
+      renderParticipants(participants);
+
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, (user) => {
+            if (!user) return;
+            currentUser = user;
+            useCloudSync = true;
+
+            // Escuchar progreso y personalización en tiempo real
+            const goalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'goal_stats', 'main');
+            onSnapshot(
+              goalDocRef,
+              (snap) => {
+                if (snap.exists()) {
+                  const data = snap.data();
+                  if (typeof data.currentHours === 'number') renderProgress(data.currentHours);
+                  if (typeof data.pageTitle === 'string' && data.pageTitle.trim()) pageTitle = data.pageTitle.trim();
+                  if (typeof data.giveawayText === 'string' && data.giveawayText.trim()) giveawayText = data.giveawayText.trim();
+                  if (typeof data.logoSrc === 'string') logoSrc = data.logoSrc;
+                  if (typeof data.bannerSrc === 'string') bannerSrc = data.bannerSrc;
+                  renderBranding();
+                  saveToLocalStorage();
+                } else {
+                  setDoc(goalDocRef, {
+                    currentHours,
+                    pageTitle,
+                    giveawayText,
+                    logoSrc,
+                    bannerSrc
+                  }, { merge: true }).catch(() => {});
+                }
+              },
+              (err) => console.error('Error leyendo progreso:', err)
+            );
+
+            // Escuchar lista de personas anotadas en tiempo real
+            const participantsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'participants');
+            onSnapshot(
+              participantsColRef,
+              (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                  const data = docSnap.data();
+                  items.push({
+                    id: docSnap.id,
+                    username: data.username || '',
+                    createdAtMs: data.createdAtMs || 0
+                  });
+                });
+                items.sort((a, b) => b.createdAtMs - a.createdAtMs);
+                participants = items;
+                saveToLocalStorage();
+                renderParticipants(participants);
+              },
+              (err) => console.error('Error leyendo participantes:', err)
+            );
+          });
+        } catch (error) {
+          console.warn('Usando localStorage y memoria:', error);
+          useCloudSync = false;
+        }
+      }
+    }
+
+    // Envío del formulario para anotarse
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let rawName = youtubeUserInput.value.trim();
+      if (!rawName) return;
+
+      // Normalizar formato sin duplicar arrobas
+      const formattedName = rawName.startsWith('@') ? rawName : `@${rawName}`;
+
+      // Evitar registros duplicados exactos (insensible a mayúsculas)
+      const alreadyExists = participants.some(
+        (p) => p.username.toLowerCase() === formattedName.toLowerCase()
+      );
+      if (alreadyExists) {
+        showFeedback(formFeedback, '¡Ese usuario ya está anotado en el sorteo de las 5 membresías!', true);
+        return;
+      }
+
+      submitUserBtn.disabled = true;
+      submitUserBtn.classList.add('opacity-70');
+
+      try {
+        if (useCloudSync && db && currentUser) {
+          const participantsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'participants');
+          await addDoc(participantsColRef, {
+            username: formattedName,
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp()
+          });
+        } else {
+          participants.unshift({
+            id: crypto.randomUUID(),
+            username: formattedName,
+            createdAtMs: Date.now()
+          });
+          saveToLocalStorage();
+          renderParticipants(participants);
+        }
+
+        youtubeUserInput.value = '';
+        showFeedback(
+          formFeedback,
+          `¡Listo, ${formattedName}! Ya quedaste anotado y participando por las 5 membresías.`
+        );
+      } catch (err) {
+        console.error('Error al registrar usuario:', err);
+        showFeedback(formFeedback, 'No se pudo completar el registro. Intenta de nuevo.', true);
+      } finally {
+        submitUserBtn.disabled = false;
+        submitUserBtn.classList.remove('opacity-70');
+      }
+    });
+
+    // Controles del modal de actualización de horas y personalización
+    function openAdminModal() {
+      adminHoursInput.value = currentHours;
+      adminTitleInput.value = pageTitle;
+      adminGiveawayInput.value = giveawayText;
+      logoFileInput.value = '';
+      bannerFileInput.value = '';
+      logoUrlInput.value = logoSrc && !logoSrc.startsWith('data:') ? logoSrc : '';
+      bannerUrlInput.value = bannerSrc && !bannerSrc.startsWith('data:') ? bannerSrc : '';
+      adminPinInput.value = isAdminUnlocked ? CREATOR_PIN : '';
+      adminFeedback.classList.add('hidden');
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+    }
+
+    function closeAdminModal() {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    }
+
+    openAdminBtn.addEventListener('click', openAdminModal);
+    quickLogoBtn.addEventListener('click', openAdminModal);
+    quickChangeBannerBtn.addEventListener('click', openAdminModal);
+    closeAdminBtn.addEventListener('click', closeAdminModal);
+    cancelAdminBtn.addEventListener('click', closeAdminModal);
+
+    // Previsualización inmediata de archivos mediante FileReader
+    logoFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      readImageFile(file, (dataUrl) => {
+        logoSrc = dataUrl;
+        logoUrlInput.value = '';
+        renderBranding();
+        saveToLocalStorage();
+      });
+    });
+
+    bannerFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      readImageFile(file, (dataUrl) => {
+        bannerSrc = dataUrl;
+        bannerUrlInput.value = '';
+        renderBranding();
+        saveToLocalStorage();
+      });
+    });
+
+    resetLogoModalBtn.addEventListener('click', () => {
+      logoSrc = '';
+      logoFileInput.value = '';
+      logoUrlInput.value = '';
+      renderBranding();
+      saveToLocalStorage();
+    });
+
+    resetBannerModalBtn.addEventListener('click', () => {
+      bannerSrc = '';
+      bannerFileInput.value = '';
+      bannerUrlInput.value = '';
+      renderBranding();
+      saveToLocalStorage();
+    });
+
+    quickClearBannerBtn.addEventListener('click', async () => {
+      bannerSrc = '';
+      renderBranding();
+      saveToLocalStorage();
+      if (useCloudSync && db && currentUser) {
+        const goalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'goal_stats', 'main');
+        await setDoc(goalDocRef, { bannerSrc: '' }, { merge: true }).catch(() => {});
+      }
+    });
+
+    quickClearLogoBtn.addEventListener('click', async () => {
+      logoSrc = '';
+      renderBranding();
+      saveToLocalStorage();
+      if (useCloudSync && db && currentUser) {
+        const goalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'goal_stats', 'main');
+        await setDoc(goalDocRef, { logoSrc: '' }, { merge: true }).catch(() => {});
+      }
+    });
+
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) closeAdminModal();
+    });
+
+    adminHoursForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const enteredPin = adminPinInput.value.trim();
+      const newHours = parseInt(adminHoursInput.value, 10);
+      const newTitle = adminTitleInput.value.trim() || DEFAULT_TITLE;
+      const newGiveaway = adminGiveawayInput.value.trim() || DEFAULT_GIVEAWAY_TEXT;
+      const typedLogoUrl = logoUrlInput.value.trim();
+      const typedBannerUrl = bannerUrlInput.value.trim();
+
+      if (enteredPin !== CREATOR_PIN) {
+        showFeedback(adminFeedback, 'PIN incorrecto. Usa 4000 para autorizar el cambio.', true);
+        return;
+      }
+
+      if (isNaN(newHours) || newHours < 0) {
+        showFeedback(adminFeedback, 'Ingresa un número de horas válido.', true);
+        return;
+      }
+
+      if (typedLogoUrl) logoSrc = typedLogoUrl;
+      if (typedBannerUrl) bannerSrc = typedBannerUrl;
+
+      pageTitle = newTitle;
+      giveawayText = newGiveaway;
+      isAdminUnlocked = true;
+
+      try {
+        if (useCloudSync && db && currentUser) {
+          const goalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'goal_stats', 'main');
+          await setDoc(goalDocRef, {
+            currentHours: newHours,
+            pageTitle,
+            giveawayText,
+            logoSrc,
+            bannerSrc
+          }, { merge: true });
+        } else {
+          renderProgress(newHours);
+        }
+        renderBranding();
+        saveToLocalStorage();
+        renderParticipants(participants);
+        closeAdminModal();
+      } catch (err) {
+        console.error('Error guardando cambios:', err);
+        showFeedback(adminFeedback, 'Ocurrió un error al guardar los cambios.', true);
+      }
+    });
+
+    // Arrancar aplicación
+    initStorage();
+  </script>
+</body>
+</html>
